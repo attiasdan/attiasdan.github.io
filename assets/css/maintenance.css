@@ -1,0 +1,73 @@
+@font-face{font-family:Poppins;src:url("../fontes/Poppins/Poppins-Regular.ttf") format("truetype");font-display:swap;font-weight:400}
+@font-face{font-family:Poppins;src:url("../fontes/Poppins/Poppins-SemiBold.ttf") format("truetype");font-display:swap;font-weight:600}
+@font-face{font-family:Poppins;src:url("../fontes/Poppins/Poppins-Bold.ttf") format("truetype");font-display:swap;font-weight:700}
+
+:root{--background:#050709;--surface:rgba(10,17,19,.88);--text:#e8fff5;--muted:#9aaba5;--green:#5cff9d;--cyan:#4de8ff;--line:rgba(92,255,157,.24)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{min-height:100%;background:var(--background)}
+
+body{background:var(--background);color:var(--text);font-family:Poppins,Arial,sans-serif;line-height:1.65;min-height:100vh;overflow-x:hidden}
+
+body:before{background-image:linear-gradient(rgba(92,255,157,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(92,255,157,.035) 1px,transparent 1px);background-size:42px 42px;content:"";inset:0;pointer-events:none;position:fixed}
+
+body:after{background:radial-gradient(circle at center,transparent 32%,rgba(0,0,0,.46) 100%);content:"";inset:0;pointer-events:none;position:fixed}
+
+.maintenance-page{align-items:center;display:flex;justify-content:center;min-height:100vh;overflow:hidden;padding:32px 24px;position:relative}
+
+.ambient{border:1px solid rgba(92,255,157,.12);border-radius:50%;pointer-events:none;position:absolute}
+
+.ambient-one{height:min(72vw,760px);width:min(72vw,760px);animation:rotate 24s linear infinite;left:-28%;top:-25%}
+
+.ambient-two{height:min(45vw,500px);width:min(45vw,500px);animation:rotate-reverse 32s linear infinite;bottom:-20%;right:-15%}
+
+.maintenance-card{background:linear-gradient(145deg,rgba(13,23,25,.9),var(--surface));border:1px solid var(--line);box-shadow:0 24px 90px rgba(0,0,0,.4),0 0 40px rgba(92,255,157,.06);max-width:680px;padding:clamp(38px,7vw,76px) clamp(28px,7vw,82px);position:relative;text-align:center;width:100%;z-index:1}
+
+.maintenance-card:before,.maintenance-card:after{background:var(--green);content:"";height:1px;position:absolute;width:84px}
+
+.maintenance-card:before{left:0;top:0}
+
+.maintenance-card:after{bottom:0;right:0}
+
+.status-icon{align-items:center;border:1px solid rgba(92,255,157,.5);border-radius:50%;display:flex;height:66px;justify-content:center;margin:0 auto 28px;position:relative;width:66px}
+
+.status-icon:before{border:1px dashed rgba(77,232,255,.55);border-radius:50%;content:"";inset:-8px;position:absolute}
+
+.status-icon-ring{border:1px solid var(--cyan);border-radius:50%;height:32px;opacity:.75;position:absolute;width:32px}
+
+.status-icon-dot{animation:pulse 2.2s ease-in-out infinite;background:var(--green);border-radius:50%;box-shadow:0 0 16px var(--green);height:7px;width:7px}
+
+.eyebrow{color:var(--green);font-family:Consolas,monospace;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+
+.eyebrow:before{content:"[ "}
+
+.eyebrow:after{content:" ]"}
+
+h1{font-size:clamp(2.45rem,7vw,4.6rem);letter-spacing:-.07em;line-height:.98;margin:20px auto 30px;max-width:560px;text-wrap:balance}
+
+h1 em{color:transparent;font-style:normal;-webkit-text-stroke:1px var(--green);text-shadow:0 0 18px rgba(92,255,157,.18)}
+
+.message{border-top:1px solid var(--line);color:var(--muted);font-size:clamp(.95rem,2vw,1.05rem);margin:0 auto;padding-top:26px;max-width:480px}
+
+.signature{margin-top:24px}
+
+.signature strong{color:var(--text);font-weight:600}
+
+.progress{background:rgba(92,255,157,.11);height:2px;margin:44px auto 16px;max-width:260px;overflow:hidden}
+
+.progress span{animation:progress 3.5s ease-in-out infinite;background:linear-gradient(90deg,var(--cyan),var(--green));display:block;height:100%;transform-origin:left;width:100%}
+
+.status-text{color:var(--green);font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+
+@keyframes pulse{0%,100%{box-shadow:0 0 10px rgba(92,255,157,.35);transform:scale(.8)}50%{box-shadow:0 0 20px var(--green);transform:scale(1.25)}}
+
+@keyframes progress{0%{transform:scaleX(.08)}50%{transform:scaleX(.72)}100%{transform:scaleX(.08)}}
+
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+@keyframes rotate-reverse{to{transform:rotate(-360deg)}}
+
+@media(max-width:480px){.maintenance-page{padding:20px 16px}.maintenance-card{padding:34px 22px 38px}.status-icon{margin-bottom:24px}h1{font-size:clamp(2.25rem,12vw,3.35rem);margin-bottom:26px}.ambient-one{left:-65%;top:-18%}.ambient-two{bottom:-10%;right:-55%}}
+
+@media(prefers-reduced-motion:reduce){.ambient,.status-icon-dot,.progress span{animation:none}.progress span{transform:scaleX(.55)}}
