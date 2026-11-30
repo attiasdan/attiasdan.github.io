@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Daniel Attias de Oliveira — Currículo</title>
+<style>
+  @font-face{font-family:'Poppins';font-weight:300;src:url('../assets/fontes/Poppins/Poppins-Light.ttf') format('truetype')}
+  @font-face{font-family:'Poppins';font-weight:400;src:url('../assets/fontes/Poppins/Poppins-Regular.ttf') format('truetype')}
+  @font-face{font-family:'Poppins';font-weight:500;src:url('../assets/fontes/Poppins/Poppins-Medium.ttf') format('truetype')}
+  @font-face{font-family:'Poppins';font-weight:600;src:url('../assets/fontes/Poppins/Poppins-SemiBold.ttf') format('truetype')}
+  @font-face{font-family:'Poppins';font-weight:800;src:url('../assets/fontes/Poppins/Poppins-ExtraBold.ttf') format('truetype')}
+
+  :root{
+    --void:#0d1b2a;
+    --void2:#0a0e12;
+    --ink:#0c1523;
+    --paper:#ffffff;
+    --muted:#4d5b6a;
+    --line:#d7dee6;
+    --green:#0a5c3d;
+    --green-soft:#e4f5ec;
+    --cyan:#0b6178;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#cfd4da;font-family:'Poppins','Segoe UI',Arial,sans-serif;color:var(--ink);line-height:1.45;font-size:9.5pt}
+
+  @page{size:A4 portrait;margin:0}
+  .page{width:210mm;height:297mm;background:var(--paper);overflow:hidden;page-break-after:always;position:relative;display:flex;flex-direction:column}
+  .page-inner{flex:1 1 auto;min-height:0;padding:11mm 12mm 9mm}
+
+  .mono{font-family:'Consolas','Courier New',monospace}
+
+  /* ---------- header band ---------- */
+  .head{background:linear-gradient(120deg,#0d1b2a 0%,#101f33 55%,#0a1726 100%);color:#fff;padding:9mm 12mm 8mm;display:flex;flex:none;gap:10mm;align-items:center;position:relative}
+  .head:after{content:"";position:absolute;right:-70mm;top:-85mm;width:150mm;height:150mm;border-radius:50%;background:radial-gradient(circle,rgba(14,154,95,.35),rgba(14,134,166,.12) 45%,transparent 68%)}
+  .head:before{content:"";position:absolute;left:0;bottom:0;height:1.4mm;width:100%;background:linear-gradient(90deg,var(--green),var(--cyan))}
+  .head-info{flex:1;position:relative;z-index:1}
+  .head-name{font-size:24pt;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .head-name em{color:#5cff9d;font-style:normal}
+  .head-role{font-size:9pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#b7c7d9;margin-top:3mm;font-family:'Consolas','Courier New',monospace}
+  .head-role b{color:#5cff9d;font-weight:600}
+  .head-loc{font-size:8.5pt;color:#8fa2b5;margin-top:1.5mm;font-family:'Consolas','Courier New',monospace}
+  .head-chips{display:flex;flex-wrap:wrap;gap:2.2mm;margin-top:4.5mm}
+  .chip{display:inline-flex;align-items:center;gap:1.6mm;border:1px solid rgba(92,255,157,.35);background:rgba(92,255,157,.1);color:#d9ffe9;font-size:7.6pt;font-weight:500;padding:1.4mm 3mm;border-radius:999px;white-space:nowrap}
+  .chip .ic{color:#5cff9d;font-weight:600}
+  .head-photo{position:relative;z-index:1;flex:0 0 34mm;width:34mm;height:34mm}
+  .head-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:1.6mm solid var(--void);outline:1.2mm solid rgba(92,255,157,.55);display:block}
+  .head-fact{margin-top:4.5mm;display:flex;align-items:center;gap:2.4mm}
+  .fact-num{font-size:14pt;font-weight:800;color:#5cff9d;font-family:'Consolas','Courier New',monospace}
+  .fact-txt{font-size:7.6pt;color:#b7c7d9;line-height:1.3}
+
+  /* ---------- sections ---------- */
+  .sec{padding-top:6mm}
+  .sec-label{display:flex;align-items:center;gap:2.6mm;font-family:'Consolas','Courier New',monospace;font-size:8pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:3mm}
+  .sec-label:before{content:"";width:5.5mm;height:2mm;background:var(--green);display:inline-block}
+  .sec-label:after{content:"";flex:1;height:1px;background:var(--line);display:inline-block}
+  .sec-body{font-size:9pt;color:#33414f}
+
+  .lead{font-size:9.6pt;line-height:1.5;color:#1c2836}
+  .muted{color:var(--muted)}
+  .sm{font-size:8pt}
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 8mm;margin-top:1mm}
+  .skill{display:flex;gap:2.4mm;align-items:flex-start;padding:2.2mm 0;border-bottom:1px dashed var(--line)}
+  .skill .dot{flex:0 0 3.2mm;width:3.2mm;height:3.2mm;border-radius:1mm;background:var(--green-soft);border:1px solid rgba(14,154,95,.5);margin-top:.6mm;display:flex;align-items:center;justify-content:center}
+  .skill .dot:after{content:"";width:1.6mm;height:1.6mm;border-radius:50%;background:var(--green);display:block}
+  .skill b{display:block;font-size:8.8pt;font-weight:600}
+  .skill span{font-size:7.8pt;color:var(--muted);line-height:1.35}
+
+  /* ---------- timeline ---------- */
+  .tl{position:relative}
+  .tl:before{content:"";position:absolute;left:1.1mm;top:0;bottom:0;width:1px;background:var(--line)}
+  .tl-item{display:grid;grid-template-columns:27mm 1fr;gap:5mm;padding:0 0 3.6mm 5.5mm;position:relative}
+  .tl-item:before{content:"";position:absolute;left:.15mm;top:.9mm;width:2mm;height:2mm;border-radius:50%;background:var(--paper);border:1.1mm solid var(--green);box-sizing:content-box}
+  .tl-when{font-family:'Consolas','Courier New',monospace;font-size:7.6pt;font-weight:700;color:var(--green);padding-top:.5mm;white-space:nowrap}
+  .tl-tag{display:inline-block;font-family:'Consolas','Courier New',monospace;font-size:6.6pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:var(--green-soft);border:1px solid rgba(14,154,95,.35);padding:.7mm 2mm;border-radius:2mm;margin-bottom:1.2mm}
+  .tl h3{font-size:9.8pt;font-weight:600;line-height:1.2}
+  .tl .co{font-size:8pt;color:var(--cyan);font-weight:600;margin-top:.4mm}
+  .tl p{font-size:8.2pt;color:var(--muted);margin-top:.8mm;line-height:1.4}
+
+  /* ---------- education ---------- */
+  .edu-card{display:grid;grid-template-columns:1fr auto;gap:4mm;border:1px solid var(--line);border-left:1.8mm solid var(--green);border-radius:2mm;padding:4.4mm 4.6mm;align-items:center}
+  .edu h3{font-size:9.8pt;font-weight:600}
+  .edu .co{font-size:8.2pt;color:var(--cyan);font-weight:600}
+  .edu .desc{font-size:8.2pt;color:var(--muted);margin-top:1mm;line-height:1.4}
+  .edu-badge{font-family:'Consolas','Courier New',monospace;font-size:7pt;font-weight:700;color:var(--green);border:1px solid rgba(14,154,95,.5);background:var(--green-soft);padding:1mm 2.4mm;border-radius:999px;white-space:nowrap}
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  .proj{border:1px solid var(--line);border-top:1.6mm solid var(--green);border-radius:2mm;padding:4.2mm 4.2mm;background:#fcfdfe}
+  .proj .num{font-family:'Consolas','Courier New',monospace;font-size:7pt;font-weight:700;color:var(--green)}
+  .proj h3{font-size:9.2pt;font-weight:600;margin-top:.6mm;line-height:1.25}
+  .proj .tags{font-family:'Consolas','Courier New',monospace;font-size:6.8pt;font-weight:600;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;margin-top:.6mm}
+  .proj p{font-size:7.8pt;color:var(--muted);margin-top:1.2mm;line-height:1.4}
+
+  /* ---------- profiles strip ---------- */
+  .strip{background:linear-gradient(120deg,#0d1b2a 0%,#12253d 60%,#0f2036 100%);border-radius:3mm;padding:5mm 6mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;position:relative;overflow:hidden}
+  .strip:after{content:"";position:absolute;right:-40mm;top:-48mm;width:90mm;height:90mm;border-radius:50%;background:radial-gradient(circle,rgba(92,255,157,.28),transparent 62%)}
+  .strip .skill{display:flex;flex-direction:column;gap:1mm;align-items:flex-start;padding:0;border-bottom:none;position:relative;z-index:1}
+  .strip .skill b{color:#fff;font-size:8.8pt}
+  .strip .skill span{color:#a9bccd;font-size:7.6pt;font-family:'Consolas','Courier New',monospace}
+  .strip .dot{background:rgba(92,255,157,.14);border-color:rgba(92,255,157,.55);margin-bottom:2mm}
+  .strip .dot:after{background:#5cff9d}
+
+  /* ---------- visual section ---------- */
+  .vis{border:1px solid var(--line);border-radius:2mm;padding:4.4mm 4.4mm;display:flex;gap:4mm;align-items:flex-start;background:#fcfdfe}
+  .vis .mono{color:var(--green);font-weight:700;font-size:7.4pt;margin-bottom:1mm}
+  .vis p{font-size:8.2pt;color:var(--muted);line-height:1.45}
+  .vis .vis-badges{display:flex;flex-wrap:wrap;gap:1.6mm;margin-top:2.2mm}
+  .vis .vb{font-size:6.8pt;font-weight:500;color:#33414f;border:1px solid var(--line);border-radius:999px;padding:.6mm 2mm;background:#fff}
+
+  .foot{margin-top:auto;padding:4mm 12mm 5mm;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:'Consolas','Courier New',monospace;font-size:7pt;color:var(--muted);letter-spacing:.05em}
+  .foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page">
+
+  <header class="head">
+    <div class="head-info">
+      <h1 class="head-name">Daniel Attias<br><em>de Oliveira</em></h1>
+      <p class="head-role">Professor de Computação <b>·</b> Desenvolvedor Web</p>
+      <p class="head-loc">Porto Velho, Rondônia · Brasil · remoto</p>
+      <div class="head-chips">
+        <span class="chip"><span class="ic">&#9673;</span> wa.me/556993025786</span>
+        <span class="chip"><span class="ic">&#9993;</span> github.com/attiasdan</span>
+        <span class="chip"><span class="ic">&#9993;</span> @daniel_attias_</span>
+        <span class="chip"><span class="ic">&#9673;</span> attiasdan.github.io</span>
+      </div>
+      <div class="head-fact">
+        <span class="fact-num">10+</span>
+        <span class="fact-txt">anos de trajetória entre<br>tecnologia e educação</span>
+      </div>
+    </div>
+    <figure class="head-photo">
+      <img src="../assets/img/perfil-daniel-2026.webp" alt="Retrato profissional de Daniel Attias de Oliveira">
+    </figure>
+  </header>
+
+  <div class="page-inner">
+
+    <section class="sec">
+      <h2 class="sec-label">Resumo</h2>
+      <div class="sec-body">
+        <p class="lead">Licenciado em Computação pela Universidade Federal de Rondônia (UNIR), professor e desenvolvedor. Uno clareza, didática e código para criar experiências web úteis — e para ajudar pessoas a aprender tecnologia.</p>
+        <p class="sm" style="margin-top:1.6mm">Posso contribuir em projetos web, iniciativas educacionais e produtos digitais que precisam de organização, comunicação simples e atenção à experiência de quem está do outro lado da tela.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-label">Experiência profissional</h2>
+      <div class="tl">
+        <article class="tl-item">
+          <time class="tl-when">2025 — 2026</time>
+          <div>
+            <span class="tl-tag">Ensino profissionalizante</span>
+            <h3>Instrutor de Informática</h3>
+            <p class="co">Center Cursos</p>
+            <p>Formação prática em informática para estudantes de cursos profissionalizantes.</p>
+          </div>
+        </article>
+        <article class="tl-item">
+          <time class="tl-when">2024 — 2025</time>
+          <div>
+            <span class="tl-tag">Docência</span>
+            <h3>Professor de Computação</h3>
+            <p class="co">Aprender Mais</p>
+            <p>Aulas de montagem e manutenção de computadores e programação básica.</p>
+          </div>
+        </article>
+        <article class="tl-item">
+          <time class="tl-when">2023</time>
+          <div>
+            <span class="tl-tag">Ensino superior</span>
+            <h3>Monitor Acadêmico de Programação</h3>
+            <p class="co">Universidade Federal de Rondônia</p>
+            <p>Apoio à aprendizagem de programação durante a graduação.</p>
+          </div>
+        </article>
+        <article class="tl-item">
+          <time class="tl-when">2021 — 2022</time>
+          <div>
+            <span class="tl-tag">Formação docente</span>
+            <h3>Estágios de Docência em Computação I–IV</h3>
+            <p class="co">IFRO e Escola Brasília</p>
+            <p>Prática curricular em diferentes contextos de ensino de computação.</p>
+          </div>
+        </article>
+        <article class="tl-item">
+          <time class="tl-when">2019 — 2020</time>
+          <div>
+            <span class="tl-tag">Tecnologia da informação</span>
+            <h3>Estagiário de TI</h3>
+            <p class="co">AGEVISA-RO</p>
+            <p>Experiência em tecnologia aplicada ao serviço público de saúde.</p>
+          </div>
+        </article>
+        <article class="tl-item">
+          <time class="tl-when">2016</time>
+          <div>
+            <span class="tl-tag">Início profissional</span>
+            <h3>Assistente Administrativo</h3>
+            <p class="co">DETRAN-RO</p>
+            <p>Estágio de ensino médio e primeiro contato com soluções digitais para rotinas internas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page">
+
+  <div class="page-inner" style="padding-top:12mm">
+
+    <section class="sec">
+      <h2 class="sec-label">Habilidades</h2>
+      <div class="skills">
+        <div class="skill"><span class="dot"></span><div><b>Ensino de computação</b><span>Docência, monitoria e formação profissionalizante</span></div></div>
+        <div class="skill"><span class="dot"></span><div><b>Desenvolvimento web</b><span>HTML, CSS, JavaScript, Node.js e APIs</span></div></div>
+        <div class="skill"><span class="dot"></span><div><b>Montagem e manutenção</b><span>Computadores e programação básica</span></div></div>
+        <div class="skill"><span class="dot"></span><div><b>Comunicação visual</b><span>Materiais institucionais e mídias digitais</span></div></div>
+        <div class="skill"><span class="dot"></span><div><b>Didática</b><span>Comunicação simples para públicos diversos</span></div></div>
+        <div class="skill"><span class="dot"></span><div><b>Produtos digitais</b><span>Aplicativos web, gestão offline e UX</span></div></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-label">Formação acadêmica</h2>
+      <div class="edu">
+        <div class="edu-card">
+          <div>
+            <h3>Licenciatura em Computação</h3>
+            <p class="co">Universidade Federal de Rondônia (UNIR)</p>
+            <p class="desc">Formação que une desenvolvimento de soluções e ensino de tecnologia, com monitoria acadêmica de programação e estágios de docência ao longo do curso.</p>
+          </div>
+          <span class="edu-badge">Concluída</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-label">Projetos de destaque</h2>
+      <div class="proj-grid">
+        <article class="proj">
+          <span class="num">01</span>
+          <h3>Biblioteca Arcana</h3>
+          <p class="tags">Node.js · APIs públicas</p>
+          <p>Buscador global que consolida livros de catálogos gratuitos e públicos em uma única pesquisa por título, autor ou ISBN.</p>
+        </article>
+        <article class="proj">
+          <span class="num">02</span>
+          <h3>Freelance Hub</h3>
+          <p class="tags">Marketplace · Web</p>
+          <p>Plataforma web para aproximar profissionais freelancers e pessoas ou empresas em busca de serviços.</p>
+        </article>
+        <article class="proj">
+          <span class="num">03</span>
+          <h3>Melhor Cartão</h3>
+          <p class="tags">Finanças · Web</p>
+          <p>Projeto web focado em organizar informações e apoiar uma escolha mais consciente entre opções de cartão.</p>
+        </article>
+        <article class="proj">
+          <span class="num">04</span>
+          <h3>Sistema de Ordens de Serviço</h3>
+          <p class="tags">JavaScript · Gestão offline</p>
+          <p>Aplicação offline para oficinas gerirem clientes, equipamentos, serviços e peças, com totais, geração de PDF e exportação para SQLite.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-label">Comunicação visual</h2>
+      <div class="vis">
+        <div style="flex:1">
+          <p class="mono">Trabalhos além do código</p>
+          <p>Produção de peças para comunicação institucional e mídias digitais em órgãos públicos e contextos de saúde: folders, banners, capas de relatórios e planos de contingência, materiais informativos e interfaces web.</p>
+          <div class="vis-badges">
+            <span class="vb">Folders institucionais</span>
+            <span class="vb">Banners e capas</span>
+            <span class="vb">Carrosséis de mídia social</span>
+            <span class="vb">Materiais de saúde</span>
+            <span class="vb">Interfaces web</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-label">Perfis e canal de contato</h2>
+      <div class="strip">
+        <div class="skill"><span class="dot"></span><div><b>GitHub</b><span>github.com/attiasdan</span></div></div>
+        <div class="skill"><span class="dot"></span><div><b>Instagram</b><span>@daniel_attias_</span></div></div>
+        <div class="skill"><span class="dot"></span><div><b>WhatsApp</b><span>+55 69 9302-5786</span></div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <span>Portfólio: <b>attiasdan.github.io</b></span>
+    <span>Disponível para <b>projetos web</b>, <b>aulas</b> e <b>colaborações</b></span>
+  </footer>
+
+</section>
+
+</body>
+</html>
