@@ -3,37 +3,554 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Website temporariamente em manutenção para oferecer uma experiência melhor.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#07100c">
-  <link rel="icon" type="image/png" href="./assets/img/favicon.png">
-  <link rel="stylesheet" href="./assets/css/maintenance.css">
-  <title>Website em manutenção | Daniel Attias</title>
+  <title>Assistência Técnica de Informática em Porto Velho | Daniel Attias</title>
+  <meta name="description" content="Manutenção de computadores e notebooks, formatação, remoção de vírus, backup e suporte técnico em Porto Velho (RO). Orçamento pelo WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#06090b">
+  <meta name="author" content="Daniel Attias de Oliveira">
+  <link rel="canonical" href="https://attiasdan.github.io/">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Daniel Attias — Assistência Técnica">
+  <meta property="og:title" content="Assistência Técnica de Informática em Porto Velho | Daniel Attias">
+  <meta property="og:description" content="Manutenção, formatação, remoção de vírus, backup e suporte técnico em Porto Velho. Diagnóstico claro e orçamento aprovado antes de qualquer serviço.">
+  <meta property="og:url" content="https://attiasdan.github.io/">
+  <meta property="og:image" content="https://attiasdan.github.io/assets/img/perfil-daniel-2026.jpg">
+  <meta property="og:image:alt" content="Daniel Attias, técnico em informática em Porto Velho">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" as="image" href="assets/img/perfil-daniel-2026.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Daniel Attias — Assistência Técnica em Informática",
+    "description": "Manutenção de computadores e notebooks, formatação, instalação de sistemas, remoção de vírus, backup e suporte técnico em Porto Velho, Rondônia.",
+    "url": "https://attiasdan.github.io/",
+    "image": "https://attiasdan.github.io/assets/img/perfil-daniel-2026.jpg",
+    "telephone": "+55 69 9302-5786",
+    "priceRange": "Sob orçamento",
+    "areaServed": { "@type": "City", "name": "Porto Velho", "address": { "@type": "PostalAddress", "addressRegion": "RO", "addressCountry": "BR" } },
+    "address": { "@type": "PostalAddress", "addressLocality": "Porto Velho", "addressRegion": "RO", "addressCountry": "BR" },
+    "founder": { "@type": "Person", "name": "Daniel Attias de Oliveira", "jobTitle": "Técnico em informática e professor de computação" },
+    "knowsAbout": ["Manutenção de computadores", "Formatação", "Backup de dados", "Suporte técnico", "Segurança digital"],
+    "sameAs": ["https://github.com/attiasdan", "https://instagram.com/daniel_attias_"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Como funciona o orçamento?", "acceptedAnswer": { "@type": "Answer", "text": "Você descreve o problema pelo WhatsApp, de preferência com fotos do equipamento. A partir disso, informo a faixa de valor e as opções de atendimento. O serviço só começa depois que você aprovar." } },
+      { "@type": "Question", "name": "Vou perder meus arquivos na formatação?", "acceptedAnswer": { "@type": "Answer", "text": "Não necessariamente. Antes de formatar, verifico o que pode ser preservado e faço backup quando o disco permite. Se houver risco de perda, explico as opções antes de prosseguir." } },
+      { "@type": "Question", "name": "Você atende em domicílio?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, com agendamento em Porto Velho e região. Também faço atendimento remoto nos casos que não exigem acesso físico ao equipamento." } },
+      { "@type": "Question", "name": "Quanto tempo leva o serviço?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do diagnóstico. Serviços simples costumam ser resolvidos no mesmo dia; casos que dependem de peças ou de recuperação de dados levam mais tempo. O prazo é informado junto com o orçamento." } }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <main class="maintenance-page">
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-    <section class="maintenance-card" aria-labelledby="maintenance-title">
-      <div class="status-icon" aria-hidden="true">
-        <span class="status-icon-ring"></span>
-        <span class="status-icon-dot"></span>
+  <div class="site-notice" id="site-notice" role="status"><p></p></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Daniel Attias — página inicial">
+        <span class="brand-mark" aria-hidden="true">DA</span>
+        <span>Daniel Attias<small>Informática · Porto Velho</small></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="trabalhos.html">Trabalhos</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm" href="orcamento.html" data-wa-location="header">Pedir orçamento</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+    </div>
+  </header>
 
-      <p class="eyebrow">Atualização em andamento</p>
-      <h1 id="maintenance-title">Estamos preparando<br><em>algo melhor.</em></h1>
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Assistência técnica em Porto Velho · RO</p>
+          <h1>Computador lento, travando ou sem ligar? <em>Tem solução.</em></h1>
+          <p class="hero-lede">
+            Manutenção, formatação, remoção de vírus, backup e suporte técnico com diagnóstico claro.
+            Atendimento presencial em Porto Velho e remoto — e você aprova o valor antes de qualquer serviço começar.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--wa" href="#" data-wa data-wa-location="hero" data-wa-message="Olá, Daniel! Vim pelo site e gostaria de solicitar um orçamento.">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+              Pedir orçamento no WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="servicos.html">Ver serviços</a>
+          </div>
+          <p class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Diagnóstico primeiro. Sem cobrança surpresa.
+          </p>
+          <ul class="hero-trust">
+            <li>Licenciado em Computação — UNIR</li>
+            <li>Professor de informática</li>
+            <li>Atendimento local e remoto</li>
+          </ul>
+        </div>
 
-      <div class="message">
-        <p>Website em manutenção para oferecer uma experiência melhor.</p>
-        <p class="signature">Atenciosamente,<br><strong>Daniel Attias de Oliveira</strong></p>
+        <div class="hero-visual">
+          <div class="portrait">
+            <img src="assets/img/perfil-daniel-2026.webp" width="768" height="960" alt="Daniel Attias, técnico em informática e professor de computação em Porto Velho" fetchpriority="high" decoding="async">
+            <div class="portrait-tag">
+              <div>
+                <strong>Daniel Attias</strong>
+                <span>Técnico em informática · Professor</span>
+              </div>
+              <span class="status-dot">Porto Velho</span>
+            </div>
+          </div>
+          <div class="float-card float-card--bottom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div>
+              <strong>Orçamento antes do serviço</strong>
+              <span>Você decide com clareza</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="progress" role="presentation" aria-hidden="true">
-        <span></span>
+    <!-- PROVAS -->
+    <section class="proof-strip" aria-label="Provas reais de trabalho">
+      <div class="wrap">
+        <p>Registros reais de atendimentos</p>
+        <div class="proof-thumbs">
+          <a href="trabalhos.html" aria-label="Ver manutenção em desktop"><img src="assets/img/oficio/desktop-aberto-thumb.webp" width="82" height="56" alt="Desktop aberto em manutenção" loading="lazy"></a>
+          <a href="trabalhos.html" aria-label="Ver diagnóstico de erro de boot"><img src="assets/img/oficio/erro-de-boot-thumb.webp" width="82" height="56" alt="Tela com erro de inicialização" loading="lazy"></a>
+          <a href="trabalhos.html" aria-label="Ver limpeza de cooler"><img src="assets/img/oficio/limpeza-cooler-thumb.webp" width="82" height="56" alt="Limpeza de cooler de computador" loading="lazy"></a>
+          <a href="trabalhos.html" aria-label="Ver upgrade de memória"><img src="assets/img/oficio/upgrade-memoria-thumb.webp" width="82" height="56" alt="Bancada com pentes de memória" loading="lazy"></a>
+          <a href="trabalhos.html" aria-label="Ver aula no laboratório"><img src="assets/img/oficio/aula-laboratorio-thumb.webp" width="82" height="56" alt="Lousa com atividade de informática" loading="lazy"></a>
+        </div>
+        <div class="proof-stats">
+          <div><strong>10+</strong><span>anos em tecnologia</span></div>
+          <div><strong>UNIR</strong><span>Licenciatura em Computação</span></div>
+          <div><strong>9</strong><span>serviços técnicos</span></div>
+        </div>
       </div>
-      <p class="status-text" aria-live="polite">Voltamos em breve.</p>
+    </section>
+
+    <!-- PROBLEMAS -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Reconhece algum destes sinais?</p>
+          <h2>O problema raramente é só "lentidão".</h2>
+          <p>Antes de trocar de computador, vale entender o que está acontecendo. Estes são os pedidos mais comuns que chegam até mim.</p>
+        </div>
+        <div class="problem-grid reveal">
+          <article class="problem">
+            <p class="q">01 / Desempenho</p>
+            <h3>Lento para tudo</h3>
+            <p>Abre programas devagar, trava ao navegar e demora para ligar.</p>
+            <a href="orcamento.html?servico=otimizacao">Quero avaliar meu caso →</a>
+          </article>
+          <article class="problem">
+            <p class="q">02 / Temperatura</p>
+            <h3>Esquenta e desliga</h3>
+            <p>Barulho alto, aquecimento excessivo ou desligamentos inesperados.</p>
+            <a href="orcamento.html?servico=manutencao">Preciso de manutenção →</a>
+          </article>
+          <article class="problem">
+            <p class="q">03 / Segurança</p>
+            <h3>Vírus e pop-ups</h3>
+            <p>Janelas indesejadas, navegador alterado e programas desconhecidos.</p>
+            <a href="orcamento.html?servico=virus">Quero limpar o PC →</a>
+          </article>
+          <article class="problem">
+            <p class="q">04 / Dados</p>
+            <h3>Arquivos em risco</h3>
+            <p>Documentos e fotos sem backup, ou que você não consegue mais abrir.</p>
+            <a href="orcamento.html?servico=backup">Falar sobre meus arquivos →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="section section--panel" id="servicos">
+      <div class="wrap">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="eyebrow">Serviços</p>
+            <h2>O que eu resolvo no seu computador.</h2>
+          </div>
+          <p>Cada atendimento começa por um diagnóstico. A partir dele, você recebe o orçamento e decide o que fazer.</p>
+        </div>
+
+        <div class="cards">
+          <article class="service-card reveal" data-service="manutencao">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4Z"/><path d="M6 2v4M4 4h4M18 16v4M16 18h4"/></svg></span>
+            <h3>Manutenção de computadores e notebooks</h3>
+            <p>Limpeza interna, revisão de componentes, correção de superaquecimento e troca de peças.</p>
+            <div class="price"><span>Valor</span><b data-service-price="manutencao">Sob orçamento</b></div>
+            <a class="card-link" href="servicos.html#manutencao">Ver detalhes →</a>
+            <p data-unavailable-note hidden>Indisponível no momento.</p>
+          </article>
+
+          <article class="service-card reveal" data-service="formatacao">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9h5M7 12h3"/></svg></span>
+            <h3>Formatação de computadores</h3>
+            <p>Backup do que for possível, sistema limpo, drivers e programas essenciais instalados.</p>
+            <div class="price"><span>Valor</span><b data-service-price="formatacao">Sob orçamento</b></div>
+            <a class="card-link" href="servicos.html#formatacao">Ver detalhes →</a>
+            <p data-unavailable-note hidden>Indisponível no momento.</p>
+          </article>
+
+          <article class="service-card reveal" data-service="virus">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 11 2 2 4-4"/></svg></span>
+            <h3>Remoção de vírus e malwares</h3>
+            <p>Varredura completa, remoção de ameaças e ajustes para o computador voltar a funcionar.</p>
+            <div class="price"><span>Valor</span><b data-service-price="virus">Sob orçamento</b></div>
+            <a class="card-link" href="servicos.html#virus">Ver detalhes →</a>
+            <p data-unavailable-note hidden>Indisponível no momento.</p>
+          </article>
+
+          <article class="service-card reveal" data-service="backup">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+            <h3>Backup e recuperação de arquivos</h3>
+            <p>Cópia de segurança dos seus dados e tentativa de recuperação quando o disco permite.</p>
+            <div class="price"><span>Valor</span><b data-service-price="backup">Sob orçamento</b></div>
+            <a class="card-link" href="servicos.html#backup">Ver detalhes →</a>
+            <p data-unavailable-note hidden>Indisponível no momento.</p>
+          </article>
+
+          <article class="service-card reveal" data-service="remoto">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 0 1 18 0"/><path d="M3 12v5a2 2 0 0 0 2 2h3v-6H3M21 12v5a2 2 0 0 1-2 2h-3v-6h5"/></svg></span>
+            <h3>Suporte técnico remoto</h3>
+            <p>Atendimento à distância com sua autorização, para configurações e orientações.</p>
+            <div class="price"><span>Valor</span><b data-service-price="remoto">Sob orçamento</b></div>
+            <a class="card-link" href="servicos.html#remoto">Ver detalhes →</a>
+            <p data-unavailable-note hidden>Indisponível no momento.</p>
+          </article>
+
+          <article class="service-card reveal" data-service="treinamento">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5M22 9v6"/></svg></span>
+            <h3>Treinamentos de informática</h3>
+            <p>Aulas práticas para quem quer usar o computador com mais segurança e autonomia.</p>
+            <div class="price"><span>Valor</span><b data-service-price="treinamento">Sob orçamento</b></div>
+            <a class="card-link" href="servicos.html#treinamento">Ver detalhes →</a>
+            <p data-unavailable-note hidden>Indisponível no momento.</p>
+          </article>
+        </div>
+
+        <div class="gallery-more">
+          <a class="link-arrow" href="servicos.html">Ver todos os 9 serviços e como funcionam →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS + SOBRE -->
+    <section class="section">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow">Por que comigo</p>
+          <h2 style="font-size:clamp(1.9rem,3.5vw,2.9rem);line-height:1.1;letter-spacing:-.045em;margin-top:18px">
+            Tecnologia explicada de um jeito que faz sentido.
+          </h2>
+          <p class="muted" style="margin-top:16px;max-width:420px">
+            Sou professor de computação e técnico. Isso muda a forma de atender: você entende o que aconteceu, o que foi feito e como evitar de novo.
+          </p>
+          <div class="about-mini" style="margin-top:34px">
+            <div class="about-mini-media">
+              <img src="assets/img/oficio/aula-laboratorio-thumb.webp" width="760" height="570" alt="Lousa de aula de informática com atividade prática conduzida por Daniel Attias" loading="lazy">
+            </div>
+            <div class="about-mini-card">
+              <strong>Daniel Attias de Oliveira</strong>
+              <span>Licenciado em Computação (UNIR) · Professor de informática</span>
+              <ul>
+                <li>Manutenção</li><li>Formatação</li><li>Suporte</li><li>Aulas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="diff-list reveal">
+          <div class="diff">
+            <span class="n">01</span>
+            <div>
+              <h3>Orçamento antes de começar</h3>
+              <p>Você recebe a explicação do problema e o valor. Nada é executado sem a sua aprovação.</p>
+            </div>
+          </div>
+          <div class="diff">
+            <span class="n">02</span>
+            <div>
+              <h3>Cuidado com os seus arquivos</h3>
+              <p>Antes de formatar, verifico o que pode ser preservado e faço backup quando o disco permite.</p>
+            </div>
+          </div>
+          <div class="diff">
+            <span class="n">03</span>
+            <div>
+              <h3>Explicação sem jargão</h3>
+              <p>Como professor, explico em linguagem simples o que causou o problema e como evitar que volte.</p>
+            </div>
+          </div>
+          <div class="diff">
+            <span class="n">04</span>
+            <div>
+              <h3>Perto de você</h3>
+              <p>Atendimento presencial em Porto Velho e região, com opção remota para casos que não exigem bancada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="section section--panel">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Como funciona</p>
+          <h2>Do primeiro contato ao computador funcionando.</h2>
+          <p>Um processo simples, sem etapas escondidas.</p>
+        </div>
+        <div class="steps reveal">
+          <div class="step">
+            <span class="num">ETAPA 01</span>
+            <h3>Você conta o problema</h3>
+            <p>Pelo WhatsApp, com o relato e fotos do equipamento se possível.</p>
+          </div>
+          <div class="step">
+            <span class="num">ETAPA 02</span>
+            <h3>Diagnóstico e orçamento</h3>
+            <p>Avalio o caso, explico as opções e envio o valor do serviço.</p>
+          </div>
+          <div class="step">
+            <span class="num">ETAPA 03</span>
+            <h3>Serviço aprovado</h3>
+            <p>Com o seu "sim", executo o serviço e mantenho você informado.</p>
+          </div>
+          <div class="step">
+            <span class="num">ETAPA 04</span>
+            <h3>Entrega e orientação</h3>
+            <p>Devolvo o equipamento testado e explico os cuidados para o futuro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRABALHOS -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="eyebrow">Trabalhos reais</p>
+            <h2>Fotos do trabalho, não de banco de imagens.</h2>
+          </div>
+          <a class="link-arrow" href="trabalhos.html" style="margin-bottom:6px">Ver galeria completa →</a>
+        </div>
+
+        <div class="gallery" style="margin-top:40px">
+          <a class="gallery-item" href="trabalhos.html" style="aspect-ratio:4/3">
+            <img src="assets/img/oficio/placa-mae-thumb.webp" width="760" height="570" alt="Placa-mãe de computador durante manutenção" loading="lazy">
+            <figcaption><span>Inspeção de placa-mãe</span><em>Manutenção</em></figcaption>
+          </a>
+          <a class="gallery-item" href="trabalhos.html" style="aspect-ratio:4/3">
+            <img src="assets/img/oficio/erro-de-boot-thumb.webp" width="760" height="570" alt="Diagnóstico de erro de inicialização do Windows" loading="lazy">
+            <figcaption><span>Diagnóstico de erro de boot</span><em>Diagnóstico</em></figcaption>
+          </a>
+          <a class="gallery-item" href="trabalhos.html" style="aspect-ratio:4/3">
+            <img src="assets/img/oficio/upgrade-memoria-thumb.webp" width="760" height="570" alt="Upgrade de memória em notebook" loading="lazy">
+            <figcaption><span>Upgrade de memória</span><em>Upgrade</em></figcaption>
+          </a>
+        </div>
+        <p class="gallery-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          Todas as fotos são registros reais de atendimentos, aulas e materiais produzidos.
+        </p>
+      </div>
+    </section>
+
+    <!-- PACOTES -->
+    <section class="section section--panel">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Combinações frequentes</p>
+          <h2>Pacotes que resolvem o problema de ponta a ponta.</h2>
+          <p>As combinações abaixo organizam o atendimento. O valor de cada uma é definido após o diagnóstico, conforme o estado do equipamento.</p>
+        </div>
+        <div class="package-grid">
+          <article class="package reveal">
+            <h3>Diagnóstico e limpeza</h3>
+            <p>Para o computador que esquenta, faz barulho ou está instável.</p>
+            <ul>
+              <li>Avaliação do equipamento</li>
+              <li>Limpeza interna</li>
+              <li>Revisão de conexões</li>
+              <li>Orientação do que precisa ser feito</li>
+            </ul>
+            <div class="package-cta">
+              <span class="package-price">Valor sob orçamento</span>
+              <a class="btn btn--ghost btn--sm btn--block" href="orcamento.html?servico=manutencao">Solicitar orçamento</a>
+            </div>
+          </article>
+          <article class="package package--featured reveal">
+            <span class="badge">Mais procurado</span>
+            <h3>Formatação com backup</h3>
+            <p>Para quando o sistema não responde mais como deveria.</p>
+            <ul>
+              <li>Backup do que for possível</li>
+              <li>Sistema recém-instalado</li>
+              <li>Drivers e programas essenciais</li>
+              <li>Configuração inicial</li>
+            </ul>
+            <div class="package-cta">
+              <span class="package-price">Valor sob orçamento</span>
+              <a class="btn btn--primary btn--sm btn--block" href="orcamento.html?servico=formatacao">Solicitar orçamento</a>
+            </div>
+          </article>
+          <article class="package reveal">
+            <h3>Acompanhamento contínuo</h3>
+            <p>Para quem precisa de suporte frequente no dia a dia.</p>
+            <ul>
+              <li>Atendimento remoto agendado</li>
+              <li>Suporte a dúvidas</li>
+              <li>Configuração de programas</li>
+              <li>Orientação preventiva</li>
+            </ul>
+            <div class="package-cta">
+              <span class="package-price">Valor sob orçamento</span>
+              <a class="btn btn--ghost btn--sm btn--block" href="orcamento.html?servico=remoto">Solicitar orçamento</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Dúvidas frequentes</p>
+          <h2>O que costumam perguntar antes de contratar.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Como funciona o orçamento?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Você descreve o problema pelo WhatsApp, de preferência com fotos do equipamento. A partir disso, informo a faixa de valor e as opções de atendimento. O serviço só começa depois que você aprovar.</div>
+          </details>
+          <details>
+            <summary>Vou perder meus arquivos na formatação?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Não necessariamente. Antes de formatar, verifico o que pode ser preservado e faço backup quando o disco permite. Se houver risco de perda, explico as opções antes de prosseguir.</div>
+          </details>
+          <details>
+            <summary>Você atende em domicílio?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Sim, com agendamento em Porto Velho e região. Também faço atendimento remoto nos casos que não exigem acesso físico ao equipamento.</div>
+          </details>
+          <details>
+            <summary>Quanto tempo leva o serviço?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Depende do diagnóstico. Serviços simples costumam ser resolvidos no mesmo dia; casos que dependem de peças ou de recuperação de dados levam mais tempo. O prazo é informado junto com o orçamento.</div>
+          </details>
+          <details>
+            <summary>Como faço para contratar?<span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">O caminho mais rápido é o WhatsApp. Se preferir, preencha o <a href="orcamento.html">formulário de orçamento</a>: ele monta a mensagem com os dados do seu caso e abre a conversa.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-band">
+      <div class="wrap">
+        <div>
+          <h2>Me conta o que está acontecendo com o seu computador.</h2>
+          <p>Sem compromisso: primeiro entendemos o problema, depois você decide.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn--wa" href="#" data-wa data-wa-location="cta" data-wa-message="Olá, Daniel! Vim pelo site e gostaria de falar sobre um problema no meu computador.">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+            Falar no WhatsApp
+          </a>
+          <a class="btn btn--ghost" href="orcamento.html">Preencher formulário</a>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">DA</span>
+            <span>Daniel Attias<small>Informática · Porto Velho</small></span>
+          </a>
+          <p>Assistência técnica em informática para residências e pequenos negócios em Porto Velho (RO). Diagnóstico claro, orçamento aprovado e cuidado com os seus dados.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Serviços</h3>
+          <ul>
+            <li><a href="servicos.html#manutencao">Manutenção</a></li>
+            <li><a href="servicos.html#formatacao">Formatação</a></li>
+            <li><a href="servicos.html#virus">Remoção de vírus</a></li>
+            <li><a href="servicos.html#backup">Backup</a></li>
+            <li><a href="servicos.html">Todos os serviços</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="trabalhos.html">Trabalhos realizados</a></li>
+            <li><a href="sobre.html">Sobre Daniel</a></li>
+            <li><a href="orcamento.html">Pedir orçamento</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col--contact">
+          <h3>Contato</h3>
+          <ul>
+            <li><a href="#" data-profile-href="whatsapp" data-wa-display>WhatsApp</a></li>
+            <li data-service-area>Porto Velho e região</li>
+            <li data-hours>Segunda a sábado</li>
+            <li><a href="https://instagram.com/daniel_attias_" target="_blank" rel="noopener">Instagram @daniel_attias_</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-current-year>2026</span> Daniel Attias de Oliveira <span class="dot"></span> Porto Velho — RO</p>
+        <p>Feito com atenção a cada detalhe. <span class="dot"></span> <a href="painel.html">Painel do site</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="footer-space" aria-hidden="true"></div>
+
+  <div class="mobile-cta">
+    <a class="btn btn--ghost" href="orcamento.html">Orçamento</a>
+    <a class="btn btn--wa" href="#" data-wa data-wa-location="mobile-bar" data-wa-message="Olá, Daniel! Vim pelo site e gostaria de falar sobre um problema no meu computador.">WhatsApp</a>
+  </div>
+
+  <a class="wa-float" href="#" data-wa data-wa-location="floating" data-wa-message="Olá, Daniel! Vim pelo site e gostaria de um orçamento." aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+    WhatsApp
+  </a>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

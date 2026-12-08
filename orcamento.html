@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedir Orçamento | Assistência Técnica em Porto Velho</title>
+  <meta name="description" content="Solicite orçamento para manutenção, formatação, remoção de vírus, backup ou suporte técnico em Porto Velho. Preencha os dados e envie direto pelo WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#06090b">
+  <link rel="canonical" href="https://attiasdan.github.io/orcamento.html">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Pedir Orçamento | Daniel Attias — Informática">
+  <meta property="og:description" content="Descreva o problema do seu computador e receba o orçamento pelo WhatsApp.">
+  <meta property="og:url" content="https://attiasdan.github.io/orcamento.html">
+  <meta property="og:image" content="https://attiasdan.github.io/assets/img/perfil-daniel-2026.jpg">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="site-notice" id="site-notice" role="status"><p></p></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Daniel Attias — página inicial">
+        <span class="brand-mark" aria-hidden="true">DA</span>
+        <span>Daniel Attias<small>Informática · Porto Velho</small></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="trabalhos.html">Trabalhos</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm" href="orcamento.html" aria-current="page">Pedir orçamento</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Você está em">
+          <a href="index.html">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Orçamento</span>
+        </nav>
+        <h1>Conte o problema. O orçamento vem com explicação.</h1>
+        <p>Preencha os campos abaixo e o site monta uma mensagem organizada para o WhatsApp. Quanto mais detalhes, mais preciso fica o retorno.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap contact-grid">
+        <div>
+          <form class="form-card" id="quote-form" novalidate>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="quote-name">Seu nome <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="quote-name" name="name" autocomplete="name" placeholder="Como posso te chamar?" required>
+                <p class="error">Informe seu nome para eu saber com quem estou falando.</p>
+              </div>
+
+              <div class="field">
+                <label for="quote-phone">WhatsApp <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="quote-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(69) 99999-9999" required>
+                <p class="error">Informe um número com DDD.</p>
+              </div>
+
+              <div class="field">
+                <label for="quote-service">Serviço desejado <span class="req" aria-hidden="true">*</span></label>
+                <select id="quote-service" name="service" required>
+                  <option value="">Selecione uma opção</option>
+                </select>
+                <p class="error">Escolha o serviço mais próximo do seu caso.</p>
+              </div>
+
+              <div class="field">
+                <label for="quote-equipment">Equipamento</label>
+                <select id="quote-equipment" name="equipment">
+                  <option value="">Não se aplica</option>
+                  <option value="Notebook">Notebook</option>
+                  <option value="Computador de mesa">Computador de mesa</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="quote-device">Marca / modelo</label>
+                <input type="text" id="quote-device" name="device" placeholder="Ex.: Dell Inspiron 15" autocomplete="off">
+                <span class="hint">Opcional, mas ajuda no diagnóstico.</span>
+              </div>
+
+              <div class="field field--full">
+                <label for="quote-message">Descreva o problema <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="quote-message" name="message" placeholder="O que está acontecendo? Quando começou? Aparece alguma mensagem de erro?" required></textarea>
+                <p class="error">Escreva pelo menos uma frase sobre o problema.</p>
+              </div>
+
+              <div class="field field--full">
+                <label for="quote-files">Fotos do equipamento ou da tela</label>
+                <label class="file-drop" for="quote-files">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 9l5-5 5 5M12 4v12"/></svg>
+                  <span><strong>Selecionar imagens</strong><span>Até 3 fotos. Elas não são enviadas pelo site: após abrir o WhatsApp, anexe as mesmas imagens na conversa.</span></span>
+                  <input type="file" id="quote-files" name="files" accept="image/*" multiple>
+                </label>
+                <div class="file-preview" id="file-preview" aria-live="polite"></div>
+                <span class="hint">Dica: fotos nítidas da tela de erro e da etiqueta do equipamento aceleram o atendimento.</span>
+              </div>
+            </div>
+
+            <div class="form-foot">
+              <label class="consent">
+                <input type="checkbox" id="quote-consent" required>
+                <span>Autorizo o contato pelo WhatsApp sobre este orçamento. Meus dados não são compartilhados com terceiros. <a href="#privacidade">Entenda o uso dos dados</a>.</span>
+              </label>
+              <button class="btn btn--wa" type="submit" style="flex:none">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+                Enviar pelo WhatsApp
+              </button>
+            </div>
+
+            <div class="form-status" id="form-status" aria-live="polite"></div>
+            <p class="form-aside">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Nada é enviado sem a sua ação: o formulário prepara o texto e abre o WhatsApp para você revisar e enviar.
+            </p>
+          </form>
+        </div>
+
+        <aside>
+          <div class="contact-card">
+            <h3>O que acontece depois</h3>
+            <p>Um retorno direto, sem robô e sem enrolação.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Leio o relato e as fotos que você enviar</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Faço perguntas rápidas, se precisar</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Explico as opções e o valor</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Só executo com a sua aprovação</li>
+            </ul>
+            <a class="btn btn--primary btn--block" href="#" data-wa data-wa-location="orcamento-aside" data-wa-message="Olá, Daniel! Prefiro falar direto pelo WhatsApp sobre um orçamento.">Prefiro falar direto</a>
+            <p class="response-note" data-hours>Segunda a sábado</p>
+          </div>
+
+          <div class="contact-card" style="margin-top:14px">
+            <h3>Antes de enviar</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Não desligue o equipamento de forma abrupta se ele estiver com arquivos importantes sem backup</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Se houver cheiro de queimado ou ruído forte, evite continuar usando</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Anote a mensagem de erro exata, se aparecer</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--panel section--tight" id="privacidade">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Privacidade</p>
+          <h2>O que acontece com os seus dados.</h2>
+          <p>Os dados informados no formulário são usados apenas para responder à sua solicitação de orçamento. O envio acontece pelo WhatsApp, com o texto montado no seu próprio aparelho. Nenhuma informação é vendida ou compartilhada com terceiros. Para solicitar a exclusão de mensagens e dados, basta pedir pelo mesmo canal.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">DA</span>
+            <span>Daniel Attias<small>Informática · Porto Velho</small></span>
+          </a>
+          <p>Assistência técnica em informática para residências e pequenos negócios em Porto Velho (RO). Diagnóstico claro, orçamento aprovado e cuidado com os seus dados.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Serviços</h3>
+          <ul>
+            <li><a href="servicos.html#manutencao">Manutenção</a></li>
+            <li><a href="servicos.html#formatacao">Formatação</a></li>
+            <li><a href="servicos.html#virus">Remoção de vírus</a></li>
+            <li><a href="servicos.html#backup">Backup</a></li>
+            <li><a href="servicos.html">Todos os serviços</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="trabalhos.html">Trabalhos realizados</a></li>
+            <li><a href="sobre.html">Sobre Daniel</a></li>
+            <li><a href="orcamento.html">Pedir orçamento</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col--contact">
+          <h3>Contato</h3>
+          <ul>
+            <li><a href="#" data-profile-href="whatsapp" data-wa-display>WhatsApp</a></li>
+            <li data-service-area>Porto Velho e região</li>
+            <li data-hours>Segunda a sábado</li>
+            <li><a href="https://instagram.com/daniel_attias_" target="_blank" rel="noopener">Instagram @daniel_attias_</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-current-year>2026</span> Daniel Attias de Oliveira <span class="dot"></span> Porto Velho — RO</p>
+        <p>Feito com atenção a cada detalhe. <span class="dot"></span> <a href="painel.html">Painel do site</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="footer-space" aria-hidden="true"></div>
+  <div class="mobile-cta">
+    <a class="btn btn--ghost" href="contato.html">Contato</a>
+    <a class="btn btn--wa" href="#" data-wa data-wa-location="mobile-bar" data-wa-message="Olá, Daniel! Vim pelo site e gostaria de um orçamento.">WhatsApp</a>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

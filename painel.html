@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do site | Daniel Attias</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#06090b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <div class="admin-gate" id="admin-gate">
+      <p class="eyebrow">Área restrita</p>
+      <h1>Painel do site</h1>
+      <p>Edite preços, trabalhos e dados de contato. As mudanças valem para este navegador e podem ser publicadas ao final.</p>
+      <form id="gate-form" novalidate>
+        <div class="field">
+          <label for="gate-pass">Senha de acesso</label>
+          <input type="password" id="gate-pass" autocomplete="current-password" required>
+          <p class="error" id="gate-error">Senha incorreta. Tente novamente.</p>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+      </form>
+      <p class="admin-note">
+        <strong>Importante:</strong> este é um site estático. O painel funciona no seu navegador e não há servidor
+        recebendo senhas. A proteção evita acesso casual, mas não substitui autenticação de servidor.
+      </p>
+      <p class="admin-note">Voltar ao site: <a href="index.html" style="color:var(--accent)">página inicial</a></p>
+    </div>
+
+    <div id="admin-app" hidden>
+      <div class="admin-head">
+        <div>
+          <p class="eyebrow">Painel do site</p>
+          <h1>Conteúdo e configurações</h1>
+          <p>As alterações são salvas neste navegador. Para publicar, baixe o arquivo e substitua <code>assets/js/data.js</code>.</p>
+        </div>
+        <div class="admin-actions" style="margin:0">
+          <a class="btn btn--ghost btn--sm" href="index.html">Ver site</a>
+          <button class="btn btn--ghost btn--sm" type="button" id="logout">Sair</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Seções do painel">
+        <button class="admin-tab" type="button" role="tab" aria-selected="true" aria-controls="tab-servicos" data-tab="servicos">Serviços</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-trabalhos" data-tab="trabalhos">Trabalhos</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-mensagens" data-tab="mensagens">Solicitações</button>
+        <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-config" data-tab="config">Configurações</button>
+      </div>
+
+      <section class="admin-panel" id="tab-servicos" role="tabpanel">
+        <h2>Serviços e preços</h2>
+        <p>Deixe o preço vazio para exibir "Sob orçamento". Desmarque "Ativo" para indicar indisponibilidade.</p>
+        <div class="admin-stats">
+          <div class="admin-stat"><strong id="stat-services">0</strong><span>serviços cadastrados</span></div>
+          <div class="admin-stat"><strong id="stat-priced">0</strong><span>com preço definido</span></div>
+          <div class="admin-stat"><strong id="stat-quotes">0</strong><span>solicitações neste navegador</span></div>
+        </div>
+        <table class="admin-table">
+          <colgroup><col><col style="width:190px"><col style="width:80px"></colgroup>
+          <thead><tr><th>Serviço</th><th>Preço</th><th>Ativo</th></tr></thead>
+          <tbody id="services-body"></tbody>
+        </table>
+      </section>
+
+      <section class="admin-panel" id="tab-trabalhos" role="tabpanel" hidden>
+        <h2>Trabalhos da galeria</h2>
+        <p>Para adicionar uma foto nova, coloque o arquivo em <code>assets/img/oficio/</code> e informe o caminho abaixo.</p>
+        <table class="admin-table">
+          <colgroup><col style="width:84px"><col style="width:24%"><col style="width:158px"><col><col style="width:112px"></colgroup>
+          <thead><tr><th>Imagem</th><th>Título</th><th>Categoria</th><th>Descrição</th><th></th></tr></thead>
+          <tbody id="gallery-body"></tbody>
+        </table>
+
+        <h2 style="margin-top:32px">Adicionar trabalho</h2>
+        <div class="admin-inline">
+          <div class="field">
+            <label for="g-title">Título</label>
+            <input type="text" id="g-title" placeholder="Ex.: Manutenção em notebook">
+          </div>
+          <div class="field">
+            <label for="g-category">Categoria</label>
+            <select id="g-category">
+              <option value="manutencao">Manutenção</option>
+              <option value="diagnostico">Diagnóstico</option>
+              <option value="upgrade">Upgrade</option>
+              <option value="aulas">Aulas</option>
+              <option value="sistemas">Sistemas e conteúdo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="g-image">Caminho da imagem ampliada</label>
+            <input type="text" id="g-image" placeholder="assets/img/oficio/arquivo.webp">
+          </div>
+          <div class="field">
+            <label for="g-thumb">Caminho da miniatura (opcional)</label>
+            <input type="text" id="g-thumb" placeholder="assets/img/oficio/arquivo-thumb.webp">
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label for="g-desc">Descrição</label>
+            <input type="text" id="g-desc" placeholder="O que mostra a foto e por que ela importa">
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label for="g-alt">Texto alternativo (acessibilidade)</label>
+            <input type="text" id="g-alt" placeholder="Descrição objetiva da imagem">
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn--primary btn--sm" type="button" id="add-gallery">Adicionar trabalho</button>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="tab-mensagens" role="tabpanel" hidden>
+        <h2>Solicitações de orçamento</h2>
+        <p>Histórico salvo neste navegador. O envio real das mensagens acontece pelo WhatsApp — este painel não é um servidor de recebimento.</p>
+        <table class="admin-table">
+          <thead><tr><th>Data</th><th>Nome</th><th>WhatsApp</th><th>Serviço</th><th></th></tr></thead>
+          <tbody id="quotes-body"></tbody>
+        </table>
+        <div class="admin-actions">
+          <button class="btn btn--ghost btn--sm" type="button" id="clear-quotes">Limpar histórico local</button>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="tab-config" role="tabpanel" hidden>
+        <h2>Dados comerciais</h2>
+        <p>Esses dados aparecem em todos os botões e páginas do site.</p>
+        <div class="admin-inline">
+          <div class="field">
+            <label for="set-whatsapp">WhatsApp (somente números, com 55)</label>
+            <input type="text" id="set-whatsapp" placeholder="556993025786">
+          </div>
+          <div class="field">
+            <label for="set-whatsapp-display">WhatsApp exibido</label>
+            <input type="text" id="set-whatsapp-display" placeholder="(69) 9302-5786">
+          </div>
+          <div class="field">
+            <label for="set-hours">Horário de atendimento</label>
+            <input type="text" id="set-hours" placeholder="Segunda a sábado · 8h às 18h">
+          </div>
+          <div class="field">
+            <label for="set-area">Área de atendimento</label>
+            <input type="text" id="set-area" placeholder="Porto Velho e região">
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label for="set-notice">Aviso no topo do site (opcional)</label>
+            <input type="text" id="set-notice" placeholder="Ex.: Atendimento normalizado nesta semana.">
+          </div>
+        </div>
+
+        <h2 style="margin-top:30px">Publicação</h2>
+        <p>Ao baixar, você recebe um novo <code>data.js</code> com todo o conteúdo atualizado. Substitua o arquivo no projeto, faça commit e publique.</p>
+        <div class="admin-actions">
+          <button class="btn btn--primary btn--sm" type="button" id="save-all">Salvar neste navegador</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="export-data">Baixar data.js</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="reset-data">Restaurar conteúdo original</button>
+        </div>
+      </section>
+
+      <p class="admin-note" style="margin-top:34px">
+        <strong>Limitação conhecida:</strong> sem backend, o painel não recebe solicitações de outros dispositivos.
+        Para centralizar os pedidos, configure um endpoint de formulário em <code>assets/js/config.js</code> ou use o WhatsApp como canal principal.
+      </p>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
