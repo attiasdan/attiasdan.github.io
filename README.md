@@ -43,7 +43,7 @@ Abra o arquivo e revise o bloco `profile`:
 
 | Campo | O que é | Situação |
 |---|---|---|
-| `whatsapp` | Número internacional, apenas dígitos (`556993025786`) | Já preenchido |
+| `whatsapp` | Número internacional, apenas dígitos (`5569999560541`) | Já preenchido |
 | `whatsappDisplay` | Número como aparece na tela | Já preenchido |
 | `hours` | Horário real de atendimento | **CONFIGURAR** (hoje: "Segunda a sábado · 8h às 18h") |
 | `serviceArea` | Área de atendimento | **CONFIGURAR** (hoje: "Porto Velho e região") |

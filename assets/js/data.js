@@ -12,8 +12,8 @@ window.SITE_DATA = {
     fullName: "Daniel Attias de Oliveira",
     role: "Assistência técnica e soluções em informática",
     // CONFIGURAR: número no formato internacional, somente dígitos.
-    whatsapp: "556993025786",
-    whatsappDisplay: "(69) 9302-5786",
+    whatsapp: "5569999560541",
+    whatsappDisplay: "(69) 99956-0541",
     email: "", // CONFIGURAR (opcional)
     city: "Porto Velho",
     state: "RO",
