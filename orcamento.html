@@ -59,7 +59,7 @@
     <section class="section section--tight">
       <div class="wrap contact-grid">
         <div>
-          <form class="form-card" id="quote-form" novalidate>
+          <form class="form-card" id="quote-form" method="post" novalidate>
             <div class="form-grid">
               <div class="field field--full">
                 <label for="quote-name">Seu nome <span class="req" aria-hidden="true">*</span></label>
@@ -68,8 +68,8 @@
               </div>
 
               <div class="field">
-                <label for="quote-phone">WhatsApp <span class="req" aria-hidden="true">*</span></label>
-                <input type="tel" id="quote-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(69) 99999-9999" required>
+                <label for="quote-phone">WhatsApp alternativo (opcional)</label>
+                <input type="tel" id="quote-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(69) 99999-9999">
                 <p class="error">Informe um número com DDD.</p>
               </div>
 
@@ -118,7 +118,11 @@
             <div class="form-foot">
               <label class="consent">
                 <input type="checkbox" id="quote-consent" required>
-                <span>Autorizo o contato pelo WhatsApp sobre este orçamento. Meus dados não são compartilhados com terceiros. <a href="#privacidade">Entenda o uso dos dados</a>.</span>
+                <span>Autorizo o contato pelo WhatsApp sobre este orçamento. <a href="#privacidade">Entenda o uso dos dados</a>.</span>
+              </label>
+              <label class="consent">
+                <input type="checkbox" id="quote-remember" autocomplete="off">
+                <span>Guardar uma cópia neste navegador (opcional). Evite em aparelhos compartilhados.</span>
               </label>
               <button class="btn btn--wa" type="submit" style="flex:none">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
@@ -165,7 +169,7 @@
         <div class="section-head">
           <p class="eyebrow">Privacidade</p>
           <h2>O que acontece com os seus dados.</h2>
-          <p>Os dados informados no formulário são usados apenas para responder à sua solicitação de orçamento. O envio acontece pelo WhatsApp, com o texto montado no seu próprio aparelho. Nenhuma informação é vendida ou compartilhada com terceiros. Para solicitar a exclusão de mensagens e dados, basta pedir pelo mesmo canal.</p>
+          <p>Ao abrir o WhatsApp, o texto do pedido é passado ao serviço pelo link e pode ficar no histórico do navegador. Revise antes de enviar. Não inclua senhas, documentos ou dados bancários. As fotos só seguem se você as anexar na conversa. O site só salva uma cópia local do pedido se você marcar essa opção. Para pedir a exclusão de mensagens recebidas por Daniel, entre em contato pelo WhatsApp.</p>
         </div>
       </div>
     </section>
@@ -225,6 +229,6 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/data.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/site.js?v=20261213"></script>
 </body>
 </html>

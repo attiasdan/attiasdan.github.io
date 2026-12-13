@@ -453,7 +453,7 @@
       var ok = true;
 
       if (!name.value.trim() || name.value.trim().length < 2) { setError(name, true); ok = false; } else setError(name, false);
-      if (onlyDigits(phone.value).length < 10) { setError(phone, true); ok = false; } else setError(phone, false);
+      if (phone.value.trim() && onlyDigits(phone.value).length < 10) { setError(phone, true); ok = false; } else setError(phone, false);
       if (!service.value) { setError(service, true); ok = false; } else setError(service, false);
       if (!message.value.trim() || message.value.trim().length < 10) { setError(message, true); ok = false; } else setError(message, false);
       if (!consent.checked) {
@@ -499,9 +499,9 @@
         "Olá, Daniel! Vim pelo site e gostaria de solicitar um orçamento.",
         "",
         "Nome: " + name,
-        "WhatsApp: " + phone,
         "Serviço: " + serviceName
       ];
+      if (phone) lines.push("WhatsApp: " + phone);
       if (equipment) lines.push("Equipamento: " + equipment);
       if (device) lines.push("Modelo: " + device);
       lines.push("", "Descrição do problema:", message);
@@ -523,14 +523,15 @@
         hasFiles: hasFiles
       };
 
-      saveQuote(quote);
+      var remember = $("#quote-remember");
+      if (remember && remember.checked) saveQuote(quote);
       track("quote_request", { service: serviceName, has_files: hasFiles });
 
       var submit = form.querySelector('button[type="submit"]');
       if (submit) { submit.disabled = true; submit.dataset.label = submit.textContent; submit.textContent = "Abrindo WhatsApp..."; }
 
       function finish() {
-        window.open(waLink(text), "_blank", "noopener");
+        window.open(waLink(text), "_blank", "noopener,noreferrer");
         status.className = "form-status is-success";
         status.setAttribute("role", "status");
         status.innerHTML = hasFiles

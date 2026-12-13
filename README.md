@@ -110,12 +110,12 @@ Se quiser um painel multiusuário de verdade (login, banco de dados, upload de f
 
 Fluxo implementado:
 
-1. Validação de nome, WhatsApp (com máscara), serviço, descrição e consentimento.
+1. Validação de nome, WhatsApp alternativo (opcional, com máscara), serviço, descrição e consentimento.
 2. Prévia das fotos selecionadas.
 3. Montagem automática de uma mensagem organizada.
 4. Abertura do WhatsApp com o texto pronto.
 5. Orientação para anexar as mesmas fotos na conversa (o WhatsApp não aceita anexos por link).
-6. Registro local da solicitação (visível no painel).
+6. Registro local somente com opção marcada pelo visitante (visível no painel).
 
 ### Receber também por e-mail/serviço
 
