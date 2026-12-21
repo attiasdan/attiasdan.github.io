@@ -155,12 +155,18 @@ ul,ol{padding:0;list-style:none}
 .header-actions .btn{min-height:44px;font-size:.82rem;padding:0 18px}
 .menu-toggle{
   display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;
-  background:transparent;cursor:pointer;padding:0;place-items:center;
+  position:relative;background:transparent;cursor:pointer;padding:0;place-items:center;
 }
-.menu-toggle span{display:block;width:18px;height:1.5px;background:var(--ink);margin:4px auto;transition:.2s}
-.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.menu-toggle span{
+  position:absolute;left:calc(50% - 9px);top:calc(50% - .75px);
+  display:block;width:18px;height:1.5px;background:var(--ink);
+  transition:transform .2s,opacity .2s;
+}
+.menu-toggle span:nth-child(1){transform:translateY(-6px)}
+.menu-toggle span:nth-child(3){transform:translateY(6px)}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:rotate(45deg)}
 .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:rotate(-45deg)}
 
 /* Aviso no topo */
 .site-notice{display:none;background:rgba(56,224,163,.08);border-bottom:1px solid rgba(56,224,163,.2)}
