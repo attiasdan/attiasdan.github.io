@@ -108,8 +108,9 @@
                 <label class="file-drop" for="quote-files">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 9l5-5 5 5M12 4v12"/></svg>
                   <span><strong>Selecionar imagens</strong><span>Até 3 fotos. Elas não são enviadas pelo site: após abrir o WhatsApp, anexe as mesmas imagens na conversa.</span></span>
-                  <input type="file" id="quote-files" name="files" accept="image/*" multiple>
+                  <input type="file" id="quote-files" name="files" accept="image/*" multiple aria-describedby="quote-files-error">
                 </label>
+                <p class="error" id="quote-files-error">Selecione no máximo 3 fotos.</p>
                 <div class="file-preview" id="file-preview" aria-live="polite"></div>
                 <span class="hint">Dica: fotos nítidas da tela de erro e da etiqueta do equipamento aceleram o atendimento.</span>
               </div>

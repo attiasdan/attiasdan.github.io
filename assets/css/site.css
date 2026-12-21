@@ -499,6 +499,8 @@ body.lightbox-open{overflow:hidden}
 .form-status{margin-top:16px;font-size:.85rem;padding:12px 14px;border-radius:10px;display:none}
 .form-status.is-error{display:block;background:rgba(255,138,128,.09);border:1px solid rgba(255,138,128,.3);color:#ffc8c3}
 .form-status.is-success{display:block;background:rgba(56,224,163,.08);border:1px solid rgba(56,224,163,.3);color:#c4f7e4}
+.form-status a{text-decoration:underline;text-underline-offset:.18em}
+.file-drop:focus-within{outline:2px solid var(--accent);outline-offset:3px}
 .form-aside{font-size:.82rem;color:var(--muted);margin-top:18px;display:flex;gap:8px;align-items:flex-start}
 .form-aside svg{width:15px;height:15px;color:var(--accent);flex:none;margin-top:3px}
 
@@ -610,6 +612,8 @@ body.lightbox-open{overflow:hidden}
     position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
     background:rgba(6,10,12,.985);border-bottom:1px solid var(--line);
     padding:10px 20px 22px;display:none;box-shadow:0 24px 40px rgba(0,0,0,.5);
+    max-height:calc(100vh - 138px);max-height:calc(100dvh - 138px - env(safe-area-inset-bottom));
+    overflow-y:auto;overscroll-behavior:contain;
   }
   .nav.is-open{display:flex}
   .nav a{padding:13px 2px;font-size:.95rem;border-bottom:1px solid var(--line)}

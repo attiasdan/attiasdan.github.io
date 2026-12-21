@@ -221,7 +221,10 @@
 
     $$("a", nav).forEach(function (link) { link.addEventListener("click", close); });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") close();
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        close();
+        toggle.focus();
+      }
     });
     window.addEventListener("resize", function () {
       if (window.innerWidth > 820) close();
@@ -280,6 +283,8 @@
         }[item.category] || item.category;
       }
     });
+
+    if (!Object.prototype.hasOwnProperty.call(categories, initial)) initial = "todos";
 
     var filters = $("#gallery-filters");
     if (filters) {
@@ -425,13 +430,19 @@
     if (fileInput && preview) {
       fileInput.addEventListener("change", function () {
         preview.innerHTML = "";
-        var files = Array.prototype.slice.call(fileInput.files || []).slice(0, 3);
+        if (fileInput.files.length > 3) {
+          setError(fileInput, true);
+          return;
+        }
+        setError(fileInput, false);
+        var files = Array.prototype.slice.call(fileInput.files || []);
         files.forEach(function (file) {
           if (!/^image\//.test(file.type)) return;
           var img = document.createElement("img");
-          img.src = URL.createObjectURL(file);
+          var previewUrl = URL.createObjectURL(file);
           img.alt = "Prévia de " + file.name;
-          img.onload = function () { URL.revokeObjectURL(img.src); };
+          img.onload = img.onerror = function () { URL.revokeObjectURL(previewUrl); };
+          img.src = previewUrl;
           preview.appendChild(img);
         });
       });
@@ -456,6 +467,12 @@
       if (phone.value.trim() && onlyDigits(phone.value).length < 10) { setError(phone, true); ok = false; } else setError(phone, false);
       if (!service.value) { setError(service, true); ok = false; } else setError(service, false);
       if (!message.value.trim() || message.value.trim().length < 10) { setError(message, true); ok = false; } else setError(message, false);
+      if (fileInput) {
+        var tooManyFiles = fileInput.files.length > 3;
+        setError(fileInput, tooManyFiles);
+        if (tooManyFiles) ok = false;
+      }
+
       if (!consent.checked) {
         consent.focus();
         var consentStatus = $("#form-status");
@@ -507,9 +524,9 @@
       lines.push("", "Descrição do problema:", message);
 
       if (hasFiles) {
-        lines.push("", "Tenho " + files.length + " foto(s) do equipamento para enviar nesta conversa.");
+        lines.push("", "Tenho " + files.length + (files.length === 1 ? " foto do equipamento" : " fotos do equipamento") + " para enviar nesta conversa.");
       }
-      lines.push("", "Mensagem enviada pelo site.");
+      lines.push("", "Pedido preparado no site.");
 
       var text = lines.join("\n");
       var quote = {
@@ -527,30 +544,22 @@
       if (remember && remember.checked) saveQuote(quote);
       track("quote_request", { service: serviceName, has_files: hasFiles });
 
-      var submit = form.querySelector('button[type="submit"]');
-      if (submit) { submit.disabled = true; submit.dataset.label = submit.textContent; submit.textContent = "Abrindo WhatsApp..."; }
-
-      function finish() {
-        window.open(waLink(text), "_blank", "noopener,noreferrer");
-        status.className = "form-status is-success";
-        status.setAttribute("role", "status");
-        status.innerHTML = hasFiles
-          ? "<strong>Mensagem pronta!</strong> O WhatsApp foi aberto em outra aba. Anexe as fotos que você selecionou na conversa e envie."
-          : "<strong>Mensagem pronta!</strong> O WhatsApp foi aberto em outra aba. Se não abriu, <a href=\"" + escapeHtml(waLink(text)) + "\" target=\"_blank\" rel=\"noopener\">clique aqui</a>.";
-        if (submit) { submit.disabled = false; submit.textContent = submit.dataset.label || "Enviar pelo WhatsApp"; }
-        form.reset();
-        if (preview) preview.innerHTML = "";
-      }
+      var whatsappUrl = waLink(text);
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      status.className = "form-status is-success";
+      status.setAttribute("role", "status");
+      status.innerHTML = "<strong>Mensagem pronta!</strong> Se o WhatsApp não abriu, " +
+        "<a href=\"" + escapeHtml(whatsappUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\">abra a conversa</a>." +
+        (hasFiles ? " Anexe as fotos na conversa antes de enviar." : "");
+      form.reset();
+      if (preview) preview.innerHTML = "";
 
       if (CONFIG.formEndpoint) {
         fetch(CONFIG.formEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(quote)
-        }).catch(function () { /* o WhatsApp continua sendo o canal principal */ })
-          .then(finish);
-      } else {
-        window.setTimeout(finish, 150);
+        }).catch(function () { /* o WhatsApp continua sendo o canal principal */ });
       }
     });
   }
