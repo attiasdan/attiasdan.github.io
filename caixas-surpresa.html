@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Caixas Surpresa | Uma experiência para abrir e lembrar</title>
+  <meta name="description" content="Conheça as Caixas Surpresa: uma experiência de descoberta, montada com cuidado e combinada diretamente pelo WhatsApp.">
+  <link rel="canonical" href="https://attiasdan.github.io/caixas-surpresa.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://attiasdan.github.io/caixas-surpresa.html">
+  <meta property="og:title" content="Caixas Surpresa | Uma experiência para abrir e lembrar">
+  <meta property="og:description" content="Uma surpresa escolhida com cuidado para transformar um pedido simples em uma experiência especial.">
+  <meta name="theme-color" content="#1d1635">
+  <style>
+    :root{
+      --ink:#221b34;
+      --muted:#6e6480;
+      --paper:#fffaf4;
+      --lavender:#f0e8ff;
+      --lilac:#d9c4ff;
+      --purple:#7138b7;
+      --deep:#1d1635;
+      --orange:#ff9c52;
+      --line:rgba(34,27,52,.12);
+      --shadow:0 24px 70px rgba(47,27,75,.14);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-underline-offset:4px}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{padding:24px 0;position:absolute;inset:0 0 auto;z-index:2;color:#fff}
+    .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:.01em}
+    .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--orange);color:var(--deep);font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+    .back{font-size:14px;opacity:.84}
+    .hero{overflow:hidden;position:relative;color:#fff;background:radial-gradient(circle at 78% 16%,rgba(255,190,125,.26),transparent 27%),linear-gradient(135deg,#20173a 0%,#3a2063 52%,#6d38a9 100%)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+    .hero:before{width:520px;height:520px;right:-175px;top:-260px}
+    .hero:after{width:680px;height:680px;left:-390px;bottom:-500px}
+    .hero-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);align-items:center;gap:70px;min-height:680px;padding:130px 0 96px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;color:#ffd1a6;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--orange)}
+    h1,h2,h3,p{margin-top:0}
+    h1{max-width:650px;margin-bottom:22px;font-size:clamp(42px,6vw,76px);line-height:1.03;letter-spacing:-.055em}
+    .hero-copy{max-width:570px;margin-bottom:31px;color:#eee8f7;font-size:18px}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+    .button{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:52px;padding:13px 21px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+    .button:hover,.button:focus-visible{transform:translateY(-2px)}
+    .button-primary{background:var(--orange);color:var(--deep);box-shadow:0 13px 28px rgba(10,4,23,.25)}
+    .button-primary:hover,.button-primary:focus-visible{background:#ffb36f;box-shadow:0 16px 32px rgba(10,4,23,.32)}
+    .button-quiet{border:1px solid rgba(255,255,255,.28);color:#fff}
+    .button-quiet:hover,.button-quiet:focus-visible{background:rgba(255,255,255,.1)}
+    .hero-note{margin:21px 0 0;color:#d1c6e2;font-size:13px}
+    .box-scene{position:relative;min-height:395px;display:grid;place-items:center}
+    .halo{position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(217,196,255,.18);filter:blur(1px)}
+    .spark{position:absolute;color:#ffd1a6;font-size:24px;line-height:1}
+    .spark.one{top:30px;right:54px}.spark.two{left:25px;bottom:61px;font-size:18px}.spark.three{right:28px;bottom:107px;font-size:14px}
+    .gift{position:relative;width:270px;height:230px;transform:rotate(-4deg);filter:drop-shadow(0 30px 18px rgba(14,5,28,.28))}
+    .gift-lid{position:absolute;left:0;top:8px;width:270px;height:60px;border-radius:13px 13px 8px 8px;background:linear-gradient(140deg,#ffb66e,#e9793f);border:4px solid rgba(44,19,61,.25);z-index:3}
+    .gift-body{position:absolute;left:19px;top:62px;width:232px;height:157px;border-radius:8px 8px 16px 16px;background:linear-gradient(145deg,#f5d6a7,#e8a866);border:4px solid rgba(44,19,61,.25);overflow:hidden}
+    .gift-body:before,.gift-lid:before{content:"";position:absolute;left:100px;top:0;width:44px;height:100%;background:#7835a6;opacity:.95}
+    .gift-body:after{content:"✦  SURPRESA  ✦";position:absolute;left:0;right:0;bottom:23px;color:#4d215d;text-align:center;font-size:13px;font-weight:900;letter-spacing:.16em}
+    .ribbon{position:absolute;top:-28px;right:33px;width:88px;height:72px;border:10px solid var(--orange);border-bottom:0;border-radius:60px 60px 0 0;transform:rotate(10deg);z-index:4}
+    .ribbon:after{content:"";position:absolute;right:-22px;top:-1px;width:44px;height:41px;border:10px solid var(--orange);border-left:0;border-bottom:0;border-radius:0 48px 0 0;transform:rotate(52deg)}
+    .section{padding:105px 0}
+    .section-heading{max-width:650px;margin-bottom:42px}
+    .section-heading .eyebrow{color:var(--purple);margin-bottom:15px}
+    .section-heading .eyebrow:before{background:var(--purple)}
+    h2{font-size:clamp(31px,4vw,50px);line-height:1.08;letter-spacing:-.04em;margin-bottom:15px}
+    .lead{color:var(--muted);font-size:18px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{padding:28px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 10px 34px rgba(47,27,75,.05)}
+    .feature-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:22px;border-radius:15px;background:var(--lavender);color:var(--purple);font-size:22px}
+    .feature h3{margin-bottom:8px;font-size:20px;line-height:1.2}
+    .feature p{margin-bottom:0;color:var(--muted)}
+    .steps-section{background:#f3edff}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+    .step{position:relative;padding:29px 25px 27px;border-radius:22px;background:var(--deep);color:#fff;min-height:205px;counter-increment:step}
+    .step:before{content:"0" counter(step);display:block;margin-bottom:29px;color:var(--orange);font-size:14px;font-weight:900;letter-spacing:.14em}
+    .step h3{margin-bottom:8px;font-size:20px}.step p{margin-bottom:0;color:#d8cee7}
+    .offer{padding:52px;border-radius:28px;background:linear-gradient(135deg,#fff 0%,#f2e7ff 100%);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:35px}
+    .offer h2{margin-bottom:11px;font-size:clamp(28px,4vw,43px)}
+    .offer p{max-width:630px;margin-bottom:0;color:var(--muted)}
+    .faq{max-width:780px;display:grid;gap:12px}
+    details{padding:19px 21px;border:1px solid var(--line);border-radius:16px;background:#fff}summary{cursor:pointer;font-weight:800}details p{margin:13px 0 0;color:var(--muted)}
+    footer{padding:35px 0 46px;background:var(--deep);color:#d8cee7;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center}footer p{margin:0}footer a{color:#fff}
+    @media (max-width:800px){.hero-inner{grid-template-columns:1fr;gap:28px;min-height:auto;padding-top:120px}.box-scene{min-height:320px;order:-1}.feature-grid,.steps{grid-template-columns:1fr}.section{padding:78px 0}.offer{padding:32px;display:block}.offer .button{margin-top:24px}.back{display:none}}
+    @media (max-width:480px){.wrap{width:min(100% - 28px,1120px)}.hero-inner{padding-bottom:60px}.box-scene{transform:scale(.84);margin:-20px 0}.actions{align-items:stretch;flex-direction:column}.button{width:100%}.section-heading{margin-bottom:30px}.feature,.step{padding:24px}.offer{padding:26px 22px}footer .wrap{align-items:flex-start;flex-direction:column}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover,.button:focus-visible{transform:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#inicio" aria-label="Caixas Surpresa, início"><span class="brand-mark" aria-hidden="true">✦</span><span>Caixas Surpresa</span></a>
+      <a class="back" href="links.html">Ver outros produtos ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">Uma experiência para abrir e lembrar</p>
+          <h1>O melhor da surpresa é descobrir.</h1>
+          <p class="hero-copy">Uma caixa escolhida com cuidado para transformar um presente, uma ocasião ou um momento comum em uma experiência especial.</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://wa.me/5569999560541?text=Ol%C3%A1%2C%20Daniel%21%20Tenho%20interesse%20nas%20Caixas%20Surpresa.%20Quero%20conhecer%20as%20op%C3%A7%C3%B5es%20dispon%C3%ADveis." target="_blank" rel="noopener">Quero conhecer as opções <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#como-funciona">Como funciona</a>
+          </div>
+          <p class="hero-note">Conte para quem é a caixa e eu apresento as opções disponíveis.</p>
+        </div>
+        <div class="box-scene" aria-label="Ilustração de uma caixa surpresa" role="img">
+          <div class="halo" aria-hidden="true"></div>
+          <span class="spark one" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✧</span><span class="spark three" aria-hidden="true">•</span>
+          <div class="gift" aria-hidden="true"><div class="ribbon"></div><div class="gift-lid"></div><div class="gift-body"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="por-que">
+      <div class="wrap">
+        <div class="section-heading"><p class="eyebrow">Por que escolher</p><h2>Uma surpresa com intenção, não só um pacote.</h2><p class="lead">A ideia é criar um momento gostoso antes mesmo de a caixa ser aberta — com cuidado na escolha e liberdade para encontrar a opção que combina com você.</p></div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon" aria-hidden="true">✦</div><h3>Curadoria cuidadosa</h3><p>Uma seleção pensada para que a experiência seja especial do primeiro olhar ao último detalhe.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">♡</div><h3>Para diferentes momentos</h3><p>Você pode procurar uma surpresa para si, para presentear ou para celebrar uma ocasião.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">↗</div><h3>Pedido sem complicação</h3><p>Fale diretamente pelo WhatsApp, tire suas dúvidas e combine a melhor opção para o seu pedido.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="como-funciona">
+      <div class="wrap">
+        <div class="section-heading"><p class="eyebrow">Como funciona</p><h2>Você escolhe a intenção. A surpresa faz o resto.</h2></div>
+        <div class="steps">
+          <article class="step"><h3>Conte o que você procura</h3><p>Diga se a caixa é para você, para alguém especial ou para uma ocasião.</p></article>
+          <article class="step"><h3>Conheça as opções</h3><p>Você recebe as opções disponíveis e escolhe a que mais combina com o momento.</p></article>
+          <article class="step"><h3>Combine seu pedido</h3><p>Alinhe os detalhes diretamente pelo WhatsApp e prepare-se para abrir uma nova experiência.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pedido">
+      <div class="wrap">
+        <div class="offer">
+          <div><p class="eyebrow">Pronto para surpreender?</p><h2>Vamos encontrar a caixa certa para o seu momento.</h2><p>As opções e condições podem variar. Chame no WhatsApp para conferir a disponibilidade atual e fazer seu pedido.</p></div>
+          <a class="button button-primary" href="https://wa.me/5569999560541?text=Ol%C3%A1%2C%20Daniel%21%20Quero%20fazer%20um%20pedido%20de%20Caixa%20Surpresa." target="_blank" rel="noopener">Falar no WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="duvidas" style="padding-top:0">
+      <div class="wrap"><div class="section-heading"><p class="eyebrow">Dúvidas rápidas</p><h2>Antes de fazer seu pedido.</h2></div><div class="faq">
+        <details><summary>O que vem dentro da caixa?</summary><p>O conteúdo varia de acordo com a caixa e a disponibilidade. Fale comigo para conhecer as opções do momento.</p></details>
+        <details><summary>Posso escolher para quem é a surpresa?</summary><p>Sim. Diga o perfil da pessoa ou a ocasião no WhatsApp para que eu apresente as opções mais adequadas.</p></details>
+        <details><summary>Como faço para comprar?</summary><p>O pedido é combinado diretamente pelo WhatsApp. Clique em qualquer botão da página e envie sua mensagem.</p></details>
+      </div></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><p>Caixas Surpresa · uma experiência para abrir e lembrar</p><p><a href="https://wa.me/5569999560541">(69) 99956-0541</a></p></div></footer>
+</body>
+</html>
